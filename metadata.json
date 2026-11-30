@@ -1,0 +1,6 @@
+{
+  "name": "Voice Khata — Gala AI",
+  "description": "Voice-first Hindi & Hinglish digital kirana counter for Pakki Parchi billing, Udhaar Bahi-Khata, and Godown Stock management.",
+  "requestFramePermissions": ["microphone"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
