@@ -1,0 +1,147 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root,
+[data-theme="light"] {
+  --vk-canvas: #F3F5F8;
+  --vk-surface: #FFFFFF;
+  --vk-surface-low: #F8FAFC;
+  --vk-surface-muted: #EEF2F6;
+  --vk-text-primary: #0F172A;
+  --vk-text-secondary: #475569;
+  --vk-border: #CBD5E1;
+  --vk-primary: #059669;
+  --vk-primary-deep: #064E3B;
+  --vk-primary-forest: #0D9488;
+  --vk-on-primary: #FFFFFF;
+  --vk-primary-container: #D1FAE5;
+  --vk-on-primary-container: #064E3B;
+  --vk-saffron: #EA580C;
+  --vk-saffron-deep: #C2410C;
+  --vk-on-saffron: #FFFFFF;
+  --vk-saffron-container: #FFEDD5;
+  --vk-on-saffron-container: #7C2D12;
+  --vk-error: #E11D48;
+  --vk-error-container: #FFE4E6;
+  --vk-on-error-container: #881337;
+  --vk-amber-container: #FEF3C7;
+  --vk-on-amber-container: #78350F;
+  --vk-whatsapp: #16A34A;
+  --vk-pastel-mint: #ECFDF5;
+  --vk-on-pastel-mint: #065F46;
+  --vk-pastel-sky: #EFF6FF;
+  --vk-on-pastel-sky: #1E3A8A;
+  --vk-sky-border: #3B82F6;
+  --vk-pastel-peach: #FFF7ED;
+  --vk-on-pastel-peach: #9A3412;
+  --vk-pastel-lavender: #F5F3FF;
+  --vk-on-pastel-lavender: #5B21B6;
+  --vk-dock-bg: rgba(255, 255, 255, 0.92);
+  --vk-dock-border: rgba(5, 150, 105, 0.25);
+}
+
+.dark,
+[data-theme="dark"] {
+  --vk-canvas: #09090B;
+  --vk-surface: #13131A;
+  --vk-surface-low: #1B1B24;
+  --vk-surface-muted: #262632;
+  --vk-text-primary: #FAFAFA;
+  --vk-text-secondary: #A1A1AA;
+  --vk-border: rgba(255, 255, 255, 0.14);
+  --vk-primary: #10B981;
+  --vk-primary-deep: #064E3B;
+  --vk-primary-forest: #0D9488;
+  --vk-on-primary: #FFFFFF;
+  --vk-primary-container: rgba(16, 185, 129, 0.18);
+  --vk-on-primary-container: #A7F3D0;
+  --vk-saffron: #FB923C;
+  --vk-saffron-deep: #EA580C;
+  --vk-on-saffron: #FFFFFF;
+  --vk-saffron-container: rgba(249, 115, 22, 0.18);
+  --vk-on-saffron-container: #FED7AA;
+  --vk-error: #FB7185;
+  --vk-error-container: rgba(244, 63, 94, 0.18);
+  --vk-on-error-container: #FECDD3;
+  --vk-amber-container: rgba(245, 158, 11, 0.18);
+  --vk-on-amber-container: #FDE68A;
+  --vk-whatsapp: #16A34A;
+  --vk-pastel-mint: rgba(16, 185, 129, 0.14);
+  --vk-on-pastel-mint: #A7F3D0;
+  --vk-pastel-sky: rgba(59, 130, 246, 0.16);
+  --vk-on-pastel-sky: #BFDBFE;
+  --vk-sky-border: #60A5FA;
+  --vk-pastel-peach: rgba(249, 115, 22, 0.14);
+  --vk-on-pastel-peach: #FED7AA;
+  --vk-pastel-lavender: rgba(139, 92, 246, 0.16);
+  --vk-on-pastel-lavender: #DDD6FE;
+  --vk-dock-bg: rgba(19, 19, 26, 0.92);
+  --vk-dock-border: rgba(255, 255, 255, 0.16);
+}
+
+@layer base {
+  body {
+    background-color: var(--vk-canvas);
+    color: var(--vk-text-primary);
+    font-family: 'DM Sans', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, .font-display, .font-headline {
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  .font-mono, .tabular-nums {
+    font-family: 'JetBrains Mono', ui-monospace, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.ledger-pattern {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+@keyframes voice-ring-pulse {
+  0% { transform: scale(0.94); opacity: 0.72; }
+  50% { transform: scale(1.12); opacity: 0.22; }
+  100% { transform: scale(0.94); opacity: 0.72; }
+}
+
+@keyframes soundbar-bounce {
+  0%, 100% { transform: scaleY(0.35); }
+  50% { transform: scaleY(1); }
+}
+
+.voice-ring {
+  animation: voice-ring-pulse 2s ease-in-out infinite;
+}
+
+.voice-ring-delay {
+  animation: voice-ring-pulse 2s ease-in-out 0.6s infinite;
+}
+
+.soundbar {
+  animation: soundbar-bounce 0.7s ease-in-out infinite;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .voice-ring,
+  .voice-ring-delay,
+  .soundbar {
+    animation: none;
+  }
+}
+
+@media print {
+  header, nav, .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+}
